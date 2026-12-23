@@ -283,10 +283,26 @@ function Dust() {
 
 function Walls() {
   const zs = [-10, -24, -37]
+  const refs = useRef<(THREE.Mesh | null)[]>([])
+  const order = { hero: 0, work: 1, about: 2, contact: 3 }
+
+  useFrame(() => {
+    const current = order[sceneState.stage]
+    refs.current.forEach((mesh, i) => {
+      if (mesh) mesh.visible = current <= i
+    })
+  })
+
   return (
     <>
-      {zs.map((z) => (
-        <mesh key={z} position={[0, 6, z]}>
+      {zs.map((z, i) => (
+        <mesh
+          key={z}
+          ref={(m) => {
+            refs.current[i] = m
+          }}
+          position={[0, 6, z]}
+        >
           <planeGeometry args={[160, 120]} />
           <meshBasicMaterial color="#08090c" />
         </mesh>
