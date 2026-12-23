@@ -11,7 +11,7 @@ const PLAQUE_X = [-4.8, -1.6, 1.6, 4.8]
 const NAMES = ['Honey Store', 'Zarea', 'NEXORA', 'Client CV']
 const NUMS = ['01', '02', '03', '04']
 const ABOUT: [number, number, number] = [1.4, 2.5, -33]
-const CONTACT: [number, number, number] = [0, 2.4, -48]
+const CONTACT: [number, number, number] = [0, 2.15, -48]
 
 function Rig() {
   const { camera, size } = useThree()
@@ -41,8 +41,8 @@ function Rig() {
       tmpPos.set(0.3, 0.9, ABOUT[2] + 7.6)
       tmpLook.set(ABOUT[0] - 0.2, 1.5 + lift, ABOUT[2])
     } else {
-      tmpPos.set(0, 0.9, CONTACT[2] + 8.2)
-      tmpLook.set(CONTACT[0], 0.9 + lift, CONTACT[2])
+      tmpPos.set(0, 0.55, CONTACT[2] + 8.6)
+      tmpLook.set(CONTACT[0], 0.55 + lift, CONTACT[2])
     }
 
     // frame the subject on narrow screens by moving the camera back
@@ -150,6 +150,7 @@ function useGlowTexture() {
 function Plaque({ i, glow }: { i: number; glow: THREE.Texture }) {
   const group = useRef<THREE.Group>(null!)
   const rim = useRef<THREE.MeshStandardMaterial>(null!)
+  const face = useRef<THREE.MeshStandardMaterial>(null!)
 
   useFrame((_, delta) => {
     const g = group.current
@@ -161,13 +162,21 @@ function Plaque({ i, glow }: { i: number; glow: THREE.Texture }) {
     g.position.z += (WORK_Z + weight * 0.32 - g.position.z) * k
     g.rotation.y += ((i - camX) * -0.07 - g.rotation.y) * k
     if (rim.current) rim.current.emissiveIntensity = 0.02 + weight * 0.34
+    if (face.current) face.current.emissiveIntensity = 0.1 + weight * 0.85
   })
 
   return (
     <group ref={group} position={[PLAQUE_X[i], 0, WORK_Z]}>
       <mesh>
         <boxGeometry args={[2.2, 2.9, 0.12]} />
-        <meshStandardMaterial color="#161a24" metalness={0.35} roughness={0.8} emissive="#0a0d14" emissiveIntensity={0.5} />
+        <meshStandardMaterial
+          ref={face}
+          color="#161a24"
+          metalness={0.35}
+          roughness={0.8}
+          emissive="#3a2a16"
+          emissiveIntensity={0.12}
+        />
       </mesh>
       <mesh position={[0, 0, -0.05]}>
         <boxGeometry args={[2.3, 3.0, 0.08]} />
@@ -318,7 +327,7 @@ export default function Scene() {
           <PlaqueWithGlow key={i} i={i} />
         ))}
         <Orbits />
-        <Monogram position={[CONTACT[0], CONTACT[1], CONTACT[2]]} size={1.5} depth={0.28} />
+        <Monogram position={[CONTACT[0], CONTACT[1], CONTACT[2]]} size={1.05} depth={0.22} />
         <Dust />
       </Suspense>
       <Rig />
