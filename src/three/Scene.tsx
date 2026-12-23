@@ -23,7 +23,7 @@ function Rig() {
   const aspect = size.width / Math.max(size.height, 1)
   const narrow = aspect < 0.95
   const basePull = aspect < 1.4 ? 1.22 : 1
-  const lift = narrow ? 0.95 : 0
+  const lift = narrow ? -0.9 : 0
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.08)
@@ -43,11 +43,11 @@ function Rig() {
     } else if (s.stage === 'about') {
       pull = narrow ? 1.6 : basePull
       tmpPos.set(0.3, 0.9, ABOUT[2] + 7.6)
-      tmpLook.set(ABOUT[0] - 0.2, 1.5 + lift, ABOUT[2])
+      tmpLook.set(ABOUT[0] - 0.2, 1.5, ABOUT[2])
     } else {
       pull = narrow ? 1.6 : basePull
       tmpPos.set(0, 0.55, CONTACT[2] + 8.6)
-      tmpLook.set(CONTACT[0], 0.55 + lift, CONTACT[2])
+      tmpLook.set(CONTACT[0], 0.55, CONTACT[2])
     }
 
     // frame the subject on narrow screens by moving the camera back
