@@ -22,7 +22,7 @@ function Rig() {
 
   const aspect = size.width / Math.max(size.height, 1)
   const narrow = aspect < 0.95
-  const pull = narrow ? 2.05 : aspect < 1.4 ? 1.22 : 1
+  const basePull = aspect < 1.4 ? 1.22 : 1
   const lift = narrow ? 0.95 : 0
 
   useFrame((_, delta) => {
@@ -30,17 +30,22 @@ function Rig() {
     const s = sceneState
 
     const side = narrow ? 0 : -1.35
+    let pull = basePull
     if (s.stage === 'hero') {
+      pull = narrow ? 2.05 : basePull
       tmpPos.set(0, 0.12, 7.6 - s.hero * 1.2)
       tmpLook.set(0, 0.62, 0)
     } else if (s.stage === 'work') {
+      pull = narrow ? 1.55 : basePull
       const x = THREE.MathUtils.lerp(PLAQUE_X[0], PLAQUE_X[3], clamp(s.work))
       tmpPos.set(x - side * 0.35, 0.3, WORK_Z + 9.4)
       tmpLook.set(x + side, 0.1 + lift, WORK_Z)
     } else if (s.stage === 'about') {
+      pull = narrow ? 1.6 : basePull
       tmpPos.set(0.3, 0.9, ABOUT[2] + 7.6)
       tmpLook.set(ABOUT[0] - 0.2, 1.5 + lift, ABOUT[2])
     } else {
+      pull = narrow ? 1.6 : basePull
       tmpPos.set(0, 0.55, CONTACT[2] + 8.6)
       tmpLook.set(CONTACT[0], 0.55 + lift, CONTACT[2])
     }
@@ -295,6 +300,8 @@ function Lights() {
     <>
       <ambientLight intensity={0.28} />
       <directionalLight position={[4, 6, 5]} intensity={0.75} color="#fff3e0" />
+      <directionalLight position={[-5, 3, -9]} intensity={0.9} color="#ffe4c2" />
+      <directionalLight position={[6, 1, -24]} intensity={0.7} color="#ffd9a8" />
       <pointLight position={[0, 1.6, 2.4]} intensity={22} distance={14} color="#ffd9a8" />
       <pointLight position={[-4.8, 1.2, WORK_Z + 1.6]} intensity={16} distance={12} color="#ffd2a0" />
       <pointLight position={[4.8, 1.2, WORK_Z + 1.6]} intensity={16} distance={12} color="#ffd2a0" />
