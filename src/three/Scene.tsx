@@ -11,7 +11,7 @@ const PLAQUE_X = [-4.8, -1.6, 1.6, 4.8]
 const NAMES = ['Honey Store', 'Zarea', 'NEXORA', 'Client CV']
 const NUMS = ['01', '02', '03', '04']
 const ABOUT: [number, number, number] = [1.4, 2.5, -33]
-const CONTACT: [number, number, number] = [0, 2.15, -48]
+const CONTACT: [number, number, number] = [0, 1.8, -48]
 
 function Rig() {
   const { camera, size } = useThree()
@@ -350,7 +350,7 @@ export default function Scene() {
           <PlaqueWithGlow key={i} i={i} />
         ))}
         <Orbits />
-        <Monogram position={[CONTACT[0], CONTACT[1], CONTACT[2]]} size={1.05} depth={0.22} />
+        <Monogram position={[CONTACT[0], CONTACT[1], CONTACT[2]]} size={0.72} depth={0.18} />
         <Dust />
       </Suspense>
       <Rig />
