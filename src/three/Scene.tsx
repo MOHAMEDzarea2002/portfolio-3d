@@ -350,12 +350,18 @@ export default function Scene() {
           <PlaqueWithGlow key={i} i={i} />
         ))}
         <Orbits />
-        <Monogram position={[CONTACT[0], CONTACT[1], CONTACT[2]]} size={0.72} depth={0.18} />
+        <ClosingMonogram />
         <Dust />
       </Suspense>
       <Rig />
     </Canvas>
   )
+}
+
+function ClosingMonogram() {
+  const { size } = useThree()
+  if (size.width / size.height < 0.95) return null
+  return <Monogram position={[CONTACT[0], CONTACT[1], CONTACT[2]]} size={0.72} depth={0.18} />
 }
 
 function PlaqueWithGlow({ i }: { i: number }) {
