@@ -84,7 +84,7 @@ export default function App() {
       const start = tops[next]
       const end = tops[next + 1] ?? start + chapters[next].offsetHeight
       const frac = clamp((mid - start) / Math.max(end - start, 1))
-      sceneState.work = clamp((next + frac) / 3)
+      sceneState.work = clamp((next + (frac - 0.5)) / 3)
       setActive(next)
       setProgress(clamp(y / Math.max(document.body.scrollHeight - vh, 1)))
     }
